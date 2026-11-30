@@ -1,0 +1,753 @@
+@charset "utf-8";
+/* ==========================================================================
+   Kai's Portfolio
+   --------------------------------------------------------------------------
+   1. Tokens        5. Hero / Hello     9.  List pages
+   2. Base          6. Works            10. Detail pages
+   3. Layout        7. Marquee          11. Loader / Reveal
+   4. Components    8. About            12. Footer
+   ========================================================================== */
+
+/* 1. Tokens
+   ========================================================================== */
+:root {
+    /* color */
+    --color-bg: #f3f3f3;
+    --color-surface: #fff;
+    --color-ink: #0e172b;
+    --color-ink-muted: rgb(14 23 43 / .68);
+    --color-line: rgb(14 23 43 / .12);
+
+    /* type */
+    --font-en: "widescreen", "Helvetica Neue", Arial, sans-serif;
+    --font-ja: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "メイリオ", Meiryo, sans-serif;
+    --fs-body: 15px;
+    --fs-small: 13px;
+    --fs-card-title: clamp(16px, 1.4vw, 18px);
+    --fs-h3: clamp(28px, 3.6vw, 44px);
+    --fs-h2: clamp(44px, 7vw, 96px);
+    --fs-display: clamp(64px, 15vw, 200px);
+
+    /* space (8px scale) */
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-5: 48px;
+    --space-6: 64px;
+    --space-section: clamp(96px, 12vw, 160px);
+
+    /* layout */
+    --container: 1080px;
+    --gutter: 16px;
+    --nav-lane: 0px;          /* space reserved for the fixed side nav */
+    --radius-pill: 999px;
+    --shadow-soft: 0 0 8px #ececec;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+@media (min-width: 960px) {
+    :root {
+        --gutter: 40px;
+        --nav-lane: 112px;
+    }
+}
+
+/* 2. Base
+   ========================================================================== */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--space-4);
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-ja);
+    font-size: var(--fs-body);
+    line-height: 1.9;
+    font-feature-settings: "palt";
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    transition: opacity .2s ease;
+}
+
+a:hover {
+    opacity: .7;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* 3. Layout
+   ========================================================================== */
+/* Content column: centered, and symmetric margins keep it clear of the side nav. */
+.container {
+    width: min(var(--container), 100% - 2 * (var(--gutter) + var(--nav-lane)));
+    margin-inline: auto;
+}
+
+.container--narrow {
+    --container: 760px;
+}
+
+.section {
+    padding-top: var(--space-section);
+}
+
+/* 4. Components
+   ========================================================================== */
+
+/* --- Side navigation (PC: vertical pill on the right / SP: bottom bar) --- */
+.site-nav {
+    position: fixed;
+    z-index: 1000;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 480px;
+    background-color: rgb(255 255 255 / .92);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(6px);
+}
+
+.site-nav ul {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 8px;
+}
+
+.site-nav li {
+    flex: 1;
+}
+
+.site-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    flex-direction: column;
+    font-family: var(--font-en);
+    font-size: 11px;
+    line-height: 1.2;
+    letter-spacing: .04em;
+    text-align: center;
+}
+
+.site-nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.site-nav .nav-sub {
+    display: none;
+}
+
+@media (min-width: 960px) {
+    .site-nav {
+        left: auto;
+        right: 24px;
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%);
+        width: 80px;
+        max-width: none;
+    }
+
+    .site-nav ul {
+        flex-direction: column;
+        gap: var(--space-1);
+        padding: var(--space-4) 0;
+    }
+
+    .site-nav a {
+        min-height: 56px;
+        font-size: 13px;
+    }
+
+    .site-nav .nav-sub {
+        display: block;
+    }
+}
+
+/* Keep the footer content clear of the SP bottom bar. */
+@media (max-width: 959.98px) {
+    .site-footer {
+        padding-bottom: calc(var(--space-4) + 72px);
+    }
+}
+
+/* --- Heading: English title + Japanese sub label --- */
+.heading {
+    margin-bottom: var(--space-5);
+}
+
+.heading__en {
+    font-family: var(--font-en);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: .01em;
+}
+
+.heading__ja {
+    margin-top: var(--space-1);
+    font-size: var(--fs-small);
+    letter-spacing: .4em;
+    color: var(--color-ink-muted);
+}
+
+.heading--h2 .heading__en { font-size: var(--fs-h2); }
+.heading--h3 .heading__en { font-size: var(--fs-h3); }
+
+.heading--center {
+    text-align: center;
+}
+
+/* --- Card --- */
+.card {
+    background-color: var(--color-surface);
+}
+
+.card-grid {
+    display: grid;
+    gap: var(--space-5) var(--space-4);
+}
+
+@media (min-width: 720px) {
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Work card: thumbnail + caption (used on TOP and list pages) */
+.work-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.work-card__thumb {
+    display: block;
+    overflow: hidden;
+    background-color: var(--color-surface);
+}
+
+.work-card__thumb img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: transform .6s var(--ease);
+}
+
+.work-card__thumb:hover {
+    opacity: 1;
+}
+
+.work-card__thumb:hover img {
+    transform: scale(1.03);
+}
+
+.work-card__body {
+    padding: var(--space-3);
+    background-color: var(--color-surface);
+    flex: 1;
+}
+
+.work-card__title {
+    font-size: var(--fs-card-title);
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.work-card__title a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.icon-external {
+    width: 14px;
+    flex-shrink: 0;
+}
+
+.badge {
+    display: inline-block;
+    margin-bottom: var(--space-1);
+    padding: 2px 12px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-ink);
+    color: var(--color-surface);
+    font-family: var(--font-en);
+    font-size: 12px;
+    letter-spacing: .08em;
+}
+
+/* Spec list inside a work card (ご依頼内容 / コンバージョン …) */
+.spec {
+    display: grid;
+    gap: var(--space-1) var(--space-2);
+    margin-top: var(--space-2);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-line);
+    font-size: var(--fs-small);
+    line-height: 1.8;
+}
+
+.spec dt {
+    font-weight: 700;
+}
+
+.spec dd + dt {
+    margin-top: var(--space-1);
+}
+
+@media (min-width: 480px) {
+    .spec {
+        grid-template-columns: 9em 1fr;
+    }
+
+    .spec dd + dt {
+        margin-top: 0;
+    }
+}
+
+/* --- Pill button (MORE→ / back) --- */
+.btn {
+    display: block;
+    width: min(260px, 100%);
+    margin: var(--space-5) auto 0;
+    padding: 10px var(--space-3);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-soft);
+    font-family: var(--font-en);
+    font-size: clamp(20px, 2.4vw, 26px);
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* --- Breadcrumb --- */
+.breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    font-family: var(--font-en);
+    font-size: var(--fs-small);
+    color: var(--color-ink-muted);
+}
+
+.breadcrumb li + li::before {
+    content: "/";
+    margin-right: var(--space-1);
+}
+
+/* 5. Hero / Hello
+   ========================================================================== */
+.hero {
+    display: grid;
+    place-items: center;
+    min-height: 72svh;
+    padding: var(--space-6) var(--gutter);
+}
+
+.hero__logo {
+    width: min(560px, 72vw);
+}
+
+.hello__lead {
+    margin-bottom: var(--space-4);
+    font-size: clamp(24px, 3.6vw, 44px);
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.hello__card {
+    padding: clamp(var(--space-4), 6vw, var(--space-6));
+}
+
+.hello__intro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+.hello__avatar {
+    width: clamp(88px, 14vw, 120px);
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+/* Speech bubble pointing at the avatar */
+.bubble {
+    position: relative;
+    padding: var(--space-2) var(--space-4);
+    background-color: var(--color-bg);
+    border-radius: var(--radius-pill);
+    text-align: center;
+}
+
+.bubble::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -18px;
+    transform: translateY(-50%);
+    border-style: solid;
+    border-width: 10px 22px 10px 0;
+    border-color: transparent var(--color-bg) transparent transparent;
+}
+
+.bubble__en {
+    font-family: var(--font-en);
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.bubble__ja {
+    font-size: var(--fs-small);
+    letter-spacing: .2em;
+}
+
+.hello__text p + p {
+    margin-top: 1em;
+}
+
+/* 6. Works
+   ========================================================================== */
+.works-group + .works-group {
+    margin-top: var(--space-section);
+}
+
+.works-group .heading {
+    margin-bottom: var(--space-4);
+}
+
+/* 7. Marquee (illustrations)
+   ========================================================================== */
+.marquee {
+    --tile: clamp(140px, 16vw, 240px);
+    --gap: clamp(8px, 1.2vw, 20px);
+    display: flex;
+    gap: var(--gap);
+    overflow: hidden;
+}
+
+.marquee + .marquee {
+    margin-top: var(--gap);
+}
+
+.marquee__track {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--gap);
+    animation: marquee var(--duration, 40s) linear infinite;
+}
+
+.marquee--reverse .marquee__track {
+    animation-direction: reverse;
+}
+
+.marquee:hover .marquee__track {
+    animation-play-state: paused;
+}
+
+.marquee__track img {
+    width: var(--tile);
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: top;
+}
+
+@keyframes marquee {
+    to { transform: translateX(calc(-100% - var(--gap))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee {
+        overflow-x: auto;
+    }
+
+    .marquee__track {
+        animation: none;
+    }
+
+    .marquee__track[aria-hidden="true"] {
+        display: none;
+    }
+}
+
+.works-group .marquee-block {
+    /* full-bleed: break out of the container */
+    margin-inline: calc(50% - 50vw);
+}
+
+/* 8. About
+   ========================================================================== */
+.about__title {
+    font-family: var(--font-en);
+    font-size: var(--fs-display);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--color-surface);
+    text-align: center;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.about__title + .about-block {
+    margin-top: var(--space-4);
+}
+
+.about-block + .about-block {
+    margin-top: var(--space-section);
+}
+
+.about-block .card {
+    padding: clamp(var(--space-4), 5vw, var(--space-6));
+}
+
+/* Can Do: three equal columns, icons sit in a fixed-height box */
+.can-list {
+    display: grid;
+    gap: var(--space-5);
+}
+
+.can-list__icon {
+    display: grid;
+    place-items: center;
+    height: 120px;
+    margin-bottom: var(--space-3);
+}
+
+.can-list__icon img {
+    max-width: 120px;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.can-list__title {
+    margin-bottom: var(--space-1);
+    font-size: var(--fs-card-title);
+    font-weight: 700;
+    text-align: center;
+}
+
+.can-list p {
+    font-size: var(--fs-small);
+    text-align: center;
+}
+
+@media (min-width: 720px) {
+    .can-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-4);
+    }
+}
+
+/* Forte */
+.forte__figure {
+    width: min(570px, 100%);
+    margin-inline: auto;
+}
+
+.forte__text {
+    margin-top: var(--space-4);
+    text-align: center;
+}
+
+/* Skill */
+.skill-list {
+    display: grid;
+    gap: var(--space-4);
+}
+
+.skill-list h4 {
+    margin-bottom: var(--space-2);
+    padding-bottom: var(--space-1);
+    border-bottom: 1px solid var(--color-line);
+    font-weight: 700;
+}
+
+.skill-list li + li {
+    margin-top: var(--space-1);
+}
+
+@media (min-width: 720px) {
+    .skill-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* 9. List pages (Web Site / Web Design / Illust)
+   ========================================================================== */
+.page-head {
+    padding-top: clamp(var(--space-5), 8vw, 120px);
+}
+
+.page-head .heading {
+    margin: var(--space-3) 0 var(--space-2);
+}
+
+.page-head__lead {
+    max-width: 40em;
+}
+
+.page-body {
+    padding-top: var(--space-6);
+}
+
+/* Featured card spans the full row and lays out horizontally on PC */
+@media (min-width: 720px) {
+    .work-card--featured {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 960px) {
+    .work-card--featured {
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+    }
+
+    .work-card--featured .work-card__thumb img {
+        height: 100%;
+    }
+}
+
+/* 10. Detail pages (design comps)
+   ========================================================================== */
+.comp {
+    padding: clamp(var(--space-2), 3vw, var(--space-4));
+}
+
+.comp img {
+    width: 100%;
+}
+
+/* 11. Loader / Reveal
+   ========================================================================== */
+.loader {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    place-items: center;
+}
+
+.loader[open] {
+    display: grid;
+}
+
+.loader::backdrop {
+    background: rgb(243 243 243 / .97);
+}
+
+.loader svg {
+    width: 52px;
+    height: 52px;
+}
+
+/* Elements fade up once they enter the viewport (enabled by js/main.js) */
+.js-reveal [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s var(--ease);
+}
+
+.js-reveal [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .js-reveal [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* 12. Footer
+   ========================================================================== */
+.site-footer {
+    --thanks-size: clamp(56px, 10vw, 150px);
+    display: flow-root; /* keep the negative margin of "Tusind Tak!" from collapsing */
+    margin-top: calc(var(--space-section) + var(--thanks-size) * .9);
+    padding-bottom: var(--space-4);
+    background-color: var(--color-ink);
+    color: var(--color-surface);
+}
+
+/* "Tusind Tak!" sits on the top edge of the footer band */
+.site-footer__thanks {
+    margin-top: calc(var(--thanks-size) * -.9);
+    font-family: var(--font-en);
+    font-size: var(--thanks-size);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--color-ink);
+    white-space: nowrap;
+}
+
+.site-footer__ja {
+    margin-top: var(--space-2);
+    font-size: var(--fs-small);
+    letter-spacing: .2em;
+}
+
+.site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+}
+
+.site-footer__nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    font-family: var(--font-en);
+    font-size: 14px;
+}
+
+.site-footer__copy {
+    font-size: 12px;
+    opacity: .8;
+}
